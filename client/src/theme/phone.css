@@ -75,6 +75,31 @@ html[data-surface='paper'] body {
   color: var(--ink-2);
 }
 
+/* The privacy page is long, so unlike the game's screens the whole sheet scrolls. */
+.privacy-page {
+  display: block;
+  overflow-y: auto;
+}
+
+.privacy-page p {
+  margin: 0 0 12px;
+  color: var(--ink-2);
+}
+
+.privacy-page h2 {
+  margin: 20px 0 6px;
+  font-size: 18px;
+}
+
+.privacy-switch {
+  padding: 10px 14px;
+  border: 1px solid var(--ink-2);
+  border-radius: 8px;
+  background: none;
+  color: inherit;
+  font: inherit;
+}
+
 /* A one-sentence screen: joined, removed, not found and so on. */
 .notice {
   flex: 1;
