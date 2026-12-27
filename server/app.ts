@@ -67,12 +67,17 @@ const YOUTUBE_SCRIPTS = 'https://www.youtube.com';
 /** The privacy-enhanced player, which sets no cookies until a video plays. */
 const YOUTUBE_FRAMES = 'https://www.youtube-nocookie.com';
 
+/** The one address that counts its visits (client/src/net/analytics.ts), and where it sends them. */
+const ANALYTICS_HOST = 'party.dillonco.de';
+const ANALYTICS = 'https://analytics.kiteware.com';
+
 /** A Host header that's only a name or address and a port, so it's safe to put in a header. */
 const SAFE_HOST = /^[A-Za-z0-9.:[\]-]+$/;
 
 /** Only scripts, styles and fonts from this server run. Guest text can never become code. */
 function contentSecurityPolicy(host: string | undefined, path: string): string {
   const socketOrigin = host && SAFE_HOST.test(host) ? ` wss://${host} ws://${host}` : '';
+  const analytics = host === ANALYTICS_HOST ? ` ${ANALYTICS}` : '';
   const builder = path === '/admin' || path.startsWith('/admin/');
   // Define it's word clips play in YouTube's player, on the TV and in the builder's preview. Phones never get it.
   const youtube = builder || path.startsWith('/host/');
@@ -88,7 +93,7 @@ function contentSecurityPolicy(host: string | undefined, path: string): string {
     `img-src 'self' data: blob: ${MAP_TILES} https://media.giphy.com https://*.giphy.com`,
     // Videos come from this server. The builder also opens a chosen file itself, to take its poster.
     "media-src 'self' blob:",
-    `connect-src 'self'${socketOrigin} ${MAP_TILES}`,
+    `connect-src 'self'${socketOrigin} ${MAP_TILES}${analytics}`,
     "worker-src 'self' blob:",
     "object-src 'none'",
     "base-uri 'none'",
